@@ -47,7 +47,7 @@ const gallery = await Promise.all(
           </figure>
         ))
       ) : (
-        ['CAD or FEA', 'Build', 'Testing', 'Final result'].map((label) => (
+        !cover && ['CAD or FEA', 'Build', 'Testing', 'Final result'].map((label) => (
           <div class="placeholder"><span class="label">{label}</span></div>
         ))
       )}

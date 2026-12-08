@@ -24,7 +24,7 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
 .button:hover { border-color: var(--accent); }
 .button.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 .button.primary:hover { background: var(--accent); border-color: var(--accent); }
-.placeholder { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; background-color: var(--surface);
+.placeholder { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; background-color: var(--surface);
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 28px 28px; background-position: center; }
 .placeholder span { background: var(--surface); padding: 0.25rem 0.75rem; }

@@ -26,7 +26,7 @@ const { title, summary, period, tags, cover, coverAlt } = project.data;
   a { display: block; text-decoration: none; }
   a:hover { color: inherit; }
   .media { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; transition: border-color 0.2s; }
-  .media :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.4s; }
+  .media :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.4s; }
   a:hover .media { border-color: var(--accent); }
   a:hover .media :global(img) { transform: scale(1.03); }
   h3 { font-size: 1rem; margin-top: 0.75rem; }

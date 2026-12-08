@@ -6,8 +6,8 @@ role: Battery & Platform Lead, Longhorn Racing Solar
 tags: [Mechanical, Electrical]
 order: 1
 # Add photos by dropping them in this folder, then uncomment:
-# cover: ./cover.jpg
-# coverAlt: Battery pack on the bench
+cover: ./cover.webp
+coverAlt: CAD render of the 2026 battery pack with the lid removed
 # photos:
 #   - src: ./enclosure.jpg
 #     caption: Redesigned enclosure

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import photo from '../assets/profile.jpg';
-import { profile, about, skills, experience, education } from '../data/profile';
+import { profile, about, skills, experience, education, research } from '../data/profile';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const filters = ['All', 'Mechanical', 'Electrical', 'Software'];
@@ -73,6 +73,35 @@ const filters = ['All', 'Mechanical', 'Electrical', 'Software'];
     </dl>
   </section>
 
+
+  <section class="wrap" id="research">
+    <div class="section-head"><h2>Research &amp; Presentations</h2></div>
+    <p class="hint">Click an entry to read more.</p>
+    {research.map((item) => (
+      <details>
+        <summary class="row">
+          <span class="label">{item.type}</span>
+          <span>
+            <strong>{item.title}</strong>
+            <span class="role">{item.venue}</span>
+            <span class="short">{item.summary}</span>
+          </span>
+          <span class="toggle" aria-hidden="true">+</span>
+        </summary>
+        <div class="row">
+          <div class="more">
+            {item.authors && <p>{item.authors}</p>}
+            {item.abstract && <p>{item.abstract}</p>}
+            {item.link && (
+              <p>
+                <a href={item.link.href} target={item.link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{item.link.label}</a>
+              </p>
+            )}
+          </div>
+        </div>
+      </details>
+    ))}
+  </section>
 </Base>
 
 <script>
@@ -93,7 +122,7 @@ const filters = ['All', 'Mechanical', 'Electrical', 'Software'];
   h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 1rem; }
   .about p { max-width: 60ch; color: var(--muted); font-size: 1.05rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-  #projects, #experience { margin-top: 5rem; }
+  #projects, #experience, #research { margin-top: 5rem; }
   .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: 1rem; }
   h2 { font-size: 1.5rem; }
   .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -113,6 +142,8 @@ const filters = ['All', 'Mechanical', 'Electrical', 'Software'];
   details .row:not(summary) { padding-block: 0 1.25rem; }
   .row .label { margin: 0.2rem 0 0; }
   .role { margin: 0.2rem 0 0; color: var(--muted); }
+  .more { grid-column: 2; max-width: 68ch; }
+  .more p { margin: 0 0 0.75rem; }
   .row ul { grid-column: 2; margin: 0; padding-left: 1.1rem; max-width: 68ch; }
   .row li + li { margin-top: 0.35rem; }
   .skills-title { font-size: 1.15rem; margin: 3rem 0 0.5rem; }
@@ -126,6 +157,6 @@ const filters = ['All', 'Mechanical', 'Electrical', 'Software'];
     dl .row { gap: 0.2rem; }
     summary.row { grid-template-columns: 1fr auto; }
     summary .label { grid-column: 1 / -1; }
-    .row ul { grid-column: 1; }
+    .row ul, .more { grid-column: 1; }
   }
 </style>
