@@ -72,9 +72,3 @@ The structure is carbon fiber and aluminum honeycomb. We reinforced the mounting
 ![Finite element deformation plot of the enclosure](./fea-deformation.webp)
 
 *Static structural FEA of the enclosure: 0.13 mm maximum total deformation.*
-
-## On the road
-
-![Longhorn Racing's solar car, number 80, on the track](./solar-car.webp)
-
-*Our solar car.*
