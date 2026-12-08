@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props { title?: string; description?: string }
+const { title, description = profile.description } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · Mechanical Engineer`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="/">{profile.name}</a>
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href={profile.resume} target="_blank" rel="noopener">Resume</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href={profile.github} target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+        <p class="label">© {new Date().getFullYear()} {profile.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.9rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; }
+  nav ul { font-size: 0.9rem; color: var(--muted); }
+  .brand { font-weight: 600; }
+  footer { border-top: 1px solid var(--line); margin-top: 6rem; padding-block: 3.5rem 2rem; }
+  footer h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+  footer p { margin: 3rem 0 0; }
+</style>

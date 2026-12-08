@@ -1,0 +1,103 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { title, summary, period, role, tags, cover, coverAlt, photos } = project.data;
+const { Content } = await render(project);
+const gallery = await Promise.all(
+  photos.map(async (p) => ({ ...p, full: await getImage({ src: p.src, width: Math.min(p.src.width, 2400) }) })),
+);
+---
+<Base title={title} description={summary}>
+  <article class="wrap">
+    <a class="back label" href="/#projects">← All projects</a>
+    <h1>{title}</h1>
+    <p class="summary">{summary}</p>
+    <dl>
+      {role && <div><dt class="label">Role</dt><dd>{role}</dd></div>}
+      <div><dt class="label">When</dt><dd>{period}</dd></div>
+      <div><dt class="label">Areas</dt><dd>{tags.join(', ')}</dd></div>
+    </dl>
+    <div class="cover">
+      {cover ? (
+        <Image src={cover} alt={coverAlt ?? title} widths={[640, 1080, 1600, 2160]} sizes="(min-width: 1120px) 1080px, 100vw" loading="eager" />
+      ) : (
+        <div class="placeholder"><span class="label">Hero photo</span></div>
+      )}
+    </div>
+    <div class="body"><Content /></div>
+    <div class="gallery">
+      {gallery.length > 0 ? (
+        gallery.map((p) => (
+          <figure>
+            <a href={p.full.src} data-zoom data-caption={p.caption}>
+              <Image src={p.src} alt={p.caption} widths={[400, 800, 1200]} sizes="(min-width: 720px) 530px, 100vw" />
+            </a>
+            <figcaption>{p.caption}</figcaption>
+          </figure>
+        ))
+      ) : (
+        ['CAD or FEA', 'Build', 'Testing', 'Final result'].map((label) => (
+          <div class="placeholder"><span class="label">{label}</span></div>
+        ))
+      )}
+    </div>
+    <a class="next" href={`/projects/${next.id}/`}><span class="label">Next project</span><strong>{next.data.title} →</strong></a>
+  </article>
+  <dialog aria-label="Enlarged photo">
+    <form method="dialog"><button class="button">Close</button></form>
+    <img alt="" />
+  </dialog>
+</Base>
+
+<script>
+  const dialog = document.querySelector('dialog')!;
+  const large = dialog.querySelector('img')!;
+  document.querySelectorAll<HTMLAnchorElement>('[data-zoom]').forEach((link) =>
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      large.src = link.href;
+      large.alt = link.dataset.caption ?? '';
+      dialog.showModal();
+    }),
+  );
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  article { padding-top: 2.5rem; }
+  .back { text-decoration: none; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); margin-top: 1.5rem; }
+  .summary { color: var(--muted); font-size: 1.1rem; max-width: 60ch; }
+  dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 1.5rem 0 2rem; }
+  dd { margin: 0.2rem 0 0; }
+  .cover, figure :global(img) { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .cover :global(img) { width: 100%; }
+  .cover .placeholder { aspect-ratio: 16 / 9; }
+  .body { max-width: 68ch; margin-block: 3rem; }
+  .body :global(h2) { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+  .body :global(p) { margin-top: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; align-items: start; }
+  .gallery > .placeholder { border: 1px solid var(--line); border-radius: 8px; }
+  figure { margin: 0; }
+  figure a { cursor: zoom-in; display: block; }
+  figure :global(img) { width: 100%; }
+  figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
+  .next { display: grid; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-decoration: none; }
+  dialog { padding: 0; border: 0; background: transparent; max-width: 95vw; max-height: 95vh; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.92); }
+  dialog img { max-height: 85vh; margin-top: 0.75rem; }
+  dialog button { background: var(--surface); color: var(--text); cursor: pointer; font-family: var(--sans); }
+</style>
