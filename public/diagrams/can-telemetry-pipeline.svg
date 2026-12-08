@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="379" viewBox="0 0 900 379" role="img" aria-labelledby="title description">
+  <title id="title">Electron CAN telemetry pipeline</title>
+  <desc id="description">Direct CAN and remote telemetry share a Python CAN decoder. Decoded signals feed the React dashboard, in-memory quick stats, and InfluxDB. Grafana queries the stored time series in InfluxDB and receives a live push from the server.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1l7 4-7 4" fill="none" stroke="#7699be" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="900" height="379" rx="12" fill="#11151c"/>
+  <g fill="none" stroke="#7699be" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M243 136h44v24h49"/>
+    <path d="M243 230h44v-24h49"/>
+    <path d="M538 147h72V52h47"/>
+    <path d="M538 171h83v-27h36"/>
+    <path d="M538 195h83v41h36"/>
+    <path d="M538 219h33v109h86"/>
+    <path d="M767 272v19"/>
+  </g>
+  <g fill="#191f2a" stroke="#394d65" stroke-width="1.5">
+    <rect x="24" y="100" width="219" height="72" rx="9"/>
+    <rect x="24" y="194" width="219" height="72" rx="9"/>
+    <rect x="658" y="16" width="218" height="72" rx="9"/>
+    <rect x="658" y="108" width="218" height="72" rx="9"/>
+    <rect x="658" y="200" width="218" height="72" rx="9"/>
+    <rect x="658" y="292" width="218" height="72" rx="9"/>
+  </g>
+  <rect x="337" y="136" width="201" height="94" rx="9" fill="#17283c" stroke="#739bd2" stroke-width="1.5"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="600" fill="#edf3f9">
+    <text x="133.5" y="131">Direct CAN</text>
+    <text x="133.5" y="225">Remote telemetry</text>
+    <text x="437.5" y="176">Decode CAN frames</text>
+    <text x="767" y="47">Live dashboard</text>
+    <text x="767" y="139">Quick signal views</text>
+    <text x="767" y="231">InfluxDB</text>
+    <text x="767" y="323">Grafana</text>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#b3c5d8">
+    <text x="133.5" y="155">Plug-in adapter</text>
+    <text x="133.5" y="249">Live from the car</text>
+    <text x="437.5" y="201">Python and cantools</text>
+    <text x="767" y="71">Socket.IO and React</text>
+    <text x="767" y="163">In-memory samples</text>
+    <text x="767" y="255">Stored time series</text>
+    <text x="767" y="347">Pit and analysis dashboards</text>
+    <text x="614" y="319">Live push</text>
+  </g>
+</svg>

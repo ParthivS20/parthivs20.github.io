@@ -4,9 +4,9 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props { project: CollectionEntry<'projects'>; eager?: boolean }
 const { project, eager = false } = Astro.props;
-const { title, summary, period, tags, cover, coverAlt } = project.data;
+const { title, summary, period, cover, coverAlt } = project.data;
 ---
-<li data-tags={tags.join(' ')}>
+<li>
   <a href={`/projects/${project.id}/`}>
     <div class="media">
       {cover ? (
@@ -17,12 +17,11 @@ const { title, summary, period, tags, cover, coverAlt } = project.data;
     </div>
     <h3>{title}</h3>
     <p>{summary}</p>
-    <p class="label">{period}</p>
+    {period && <p class="label">{period}</p>}
   </a>
 </li>
 
 <style>
-  li[hidden] { display: none; }
   a { display: block; text-decoration: none; }
   a:hover { color: inherit; }
   .media { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; transition: border-color 0.2s; }

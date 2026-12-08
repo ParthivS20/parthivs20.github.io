@@ -1,0 +1,142 @@
+---
+// Hand calculations for the battery mounts. Equations are LaTeX, rendered at build time by KaTeX.
+import katex from 'katex';
+import 'katex/dist/katex.min.css';
+
+const tex = (s: string) => katex.renderToString(s, { displayMode: true, throwOnError: true });
+
+const results = [
+  ['Bearing, aluminum plate', '4.44 MPa', '386 MPa', '87'],
+  ['Bearing, steel plate', '13.2 MPa', '435 MPa', '33'],
+  ['Tear-out, steel plate', '6.44 MPa', '251 MPa', '39'],
+  ['Bearing, square tube', '15.7 MPa', '435 MPa', '28'],
+  ['Tear-out, square tube', '10.3 MPa', '251 MPa', '24'],
+  ['Clamping stress at max torque', '24.5 MPa', '276 MPa', '11'],
+  ['Tab shear', '6.4 MPa', '160 MPa', '25'],
+  ['Tab bending', '192 MPa', '276 MPa', '1.4'],
+];
+---
+<section class="calcs">
+  <h2>Mount calculations</h2>
+  <p class="muted">27.4 kg pack on four mounts at a 5g load, 1/4 in (6.35 mm) bolts. Click a section to see the work.</p>
+  <p class="muted">These calculations are typeset from <a href="/Battery_Mount_Calcs.pdf" target="_blank" rel="noopener">my original hand calculations (PDF)</a>.</p>
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Check</th><th>Stress</th><th>Allowable</th><th>Safety factor</th></tr></thead>
+      <tbody>{results.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>Load per mount and how the plates share it</summary>
+    <svg viewBox="0 0 520 270" role="img" aria-label="Cross-section of the mount: a bolt clamps a steel plate and an aluminum tab to square tubing">
+      <rect class="bolt" x="232" y="22" width="36" height="224" />
+      <rect class="part" x="205" y="34" width="90" height="26" />
+      <rect class="steel" x="150" y="60" width="200" height="34" />
+      <rect class="alu" x="150" y="94" width="200" height="34" />
+      <rect class="tube" x="150" y="128" width="200" height="20" />
+      <rect class="tube" x="150" y="205" width="200" height="20" />
+      <rect class="part" x="205" y="225" width="90" height="28" />
+      <path class="hatch" d="M150 130l-14 14M150 140l-14 14M350 130l14 14M350 140l14 14M150 207l-14 14M150 217l-14 14M350 207l14 14M350 217l14 14" />
+      <path class="load" d="M140 94H62m0 0l14-7m-14 7l14 7" />
+      <text class="em" x="40" y="80">F = 336 N</text>
+      <path class="lead" d="M297 46H385M352 76H385M352 112H385M352 138L385 165M352 215L385 175" />
+      <text x="390" y="50">Nut</text>
+      <text x="390" y="80">3 mm 4130 steel</text>
+      <text x="390" y="116">3 mm 6061-T6</text>
+      <text x="390" y="174">Square tubing</text>
+    </svg>
+    <Fragment set:html={tex(String.raw`F=\frac{5\,m_b\,g}{4}=\frac{5(27.4)(9.81)}{4}=336\ \mathrm{N}`)} />
+    <p>The steel and aluminum plates share the load in proportion to stiffness, with E<sub>Al</sub> = 69 GPa and E<sub>S</sub> = 205 GPa.</p>
+    <Fragment set:html={tex(String.raw`F_{Al}=F\,\frac{E_{Al}}{E_{Al}+E_S}=84.6\ \mathrm{N}\qquad F_S=F\,\frac{E_S}{E_{Al}+E_S}=251.4\ \mathrm{N}`)} />
+  </details>
+
+  <details>
+    <summary>Bearing and tear-out</summary>
+    <svg viewBox="0 0 520 230" role="img" aria-label="Top view of a bolt hole near a plate edge, showing the two tear-out shear planes">
+      <rect class="alu" x="150" y="30" width="220" height="170" />
+      <circle class="hole" cx="260" cy="130" r="36" />
+      <path class="shear" d="M232 108V30M288 108V30" />
+      <path class="load" d="M260 130V12m0 0l-7 14m7-14l7 14" />
+      <text class="em" x="272" y="18">F</text>
+      <path class="dim" d="M320 30V94M314 30h12M314 94h12" />
+      <text x="330" y="66">L<tspan dy="4" font-size="11">c</tspan></text>
+      <path class="lead" d="M232 55H138M224 136H138" />
+      <text x="10" y="59">Shear planes</text>
+      <text x="10" y="140">Bolt hole, d</text>
+    </svg>
+    <p><strong>Plates</strong> (t = 3 mm, L<sub>c</sub> = 6.5 mm)</p>
+    <Fragment set:html={tex(String.raw`A_b=d\,t=6.35(3)=19.05\ \mathrm{mm^2}`)} />
+    <Fragment set:html={tex(String.raw`\sigma_{b,Al}=\frac{84.6}{19.05}=4.44\ \mathrm{MPa}\qquad \sigma_{b,S}=\frac{251.4}{19.05}=13.2\ \mathrm{MPa}`)} />
+    <Fragment set:html={tex(String.raw`\tau=\frac{F_S}{2\,t\,L_c}=\frac{251.4}{39}=6.44\ \mathrm{MPa}\qquad n=\frac{0.577(435)}{6.44}\approx 39`)} />
+    <p><strong>Square tubing</strong> (t = 1.65 mm, L<sub>c</sub> = 4.92 mm, each wall taking half the load)</p>
+    <Fragment set:html={tex(String.raw`\sigma_b=\frac{0.5(336)}{6.5(1.651)}=15.7\ \mathrm{MPa}\qquad n=\frac{435}{15.7}\approx 28`)} />
+    <Fragment set:html={tex(String.raw`\tau=\frac{168}{2(1.65)(4.92)}=10.3\ \mathrm{MPa}\qquad n=\frac{0.577(435)}{10.3}\approx 24`)} />
+  </details>
+
+  <details>
+    <summary>Bolt preload and torque</summary>
+    <svg viewBox="0 0 520 220" role="img" aria-label="Clamped joint with preload squeezing the plates, shear pulling sideways and tension pulling them apart">
+      <rect class="steel" x="150" y="72" width="220" height="34" />
+      <rect class="alu" x="150" y="106" width="220" height="34" />
+      <rect class="bolt" x="244" y="46" width="32" height="124" />
+      <path class="preload" d="M205 20V70m0 0l-7-13m7 13l7-13M205 200V142m0 0l-7 13m7-13l7 13" />
+      <path class="load" d="M370 89h80m0 0l-14-7m14 7l-14 7M315 72V18m0 0l-7 14m7-14l7 14" />
+      <text x="168" y="28">F<tspan dy="4" font-size="11">p</tspan></text>
+      <text class="em" x="440" y="74">F<tspan dy="4" font-size="11">shear</tspan></text>
+      <text class="em" x="327" y="28">F<tspan dy="4" font-size="11">tension</tspan></text>
+      <text x="168" y="196">F<tspan dy="4" font-size="11">p</tspan></text>
+    </svg>
+    <p>Friction from the clamp load has to carry the shear, even while tension relieves some of it. Two friction surfaces, μ = 0.6, and 336 N in both shear and tension.</p>
+    <Fragment set:html={tex(String.raw`F_p\ge\frac{F_{shear}}{2\mu}+F_{tension}=\frac{336}{2(0.6)}+336=616\ \mathrm{N}`)} />
+    <Fragment set:html={tex(String.raw`T_{min}=K\,d\,F_p=0.2(0.00635)(616)=0.782\ \mathrm{N\,m}`)} />
+    <p>Allowing 25% torque scatter, the low end still has to meet that minimum, which gives a range of 0.78 to 1.30 N·m (1.04 N·m nominal). The highest clamp load is then checked under the nut, over 41.94 mm² of contact.</p>
+    <Fragment set:html={tex(String.raw`F_{max}=\frac{1.303}{0.2(0.00635)}=1026\ \mathrm{N}\qquad \sigma_c=\frac{1026}{41.94}=24.5\ \mathrm{MPa}\qquad n=\frac{276}{24.5}=11.3`)} />
+    <p>For reference, tightening to 50% of bolt yield (5.66 N·m, 4460 N) would still keep contact stress at 106 MPa, a safety factor of 2.6.</p>
+  </details>
+
+  <details>
+    <summary>Tab shear and bending</summary>
+    <svg viewBox="0 0 520 200" role="img" aria-label="Mounting tab as a cantilever with a vertical load at its end">
+      <rect class="tube" x="130" y="30" width="40" height="150" />
+      <path class="hatch" d="M130 40l-14 14M130 70l-14 14M130 100l-14 14M130 130l-14 14M130 160l-14 14" />
+      <rect class="alu" x="170" y="90" width="210" height="30" />
+      <path class="load" d="M368 24V88m0 0l-7-14m7 14l7-14" />
+      <text class="em" x="382" y="45">F = 672 N</text>
+      <path class="dim" d="M170 145H368M170 138v14M368 138v14" />
+      <text x="232" y="170">L = 15 mm</text>
+      <text x="392" y="110">w = 35, t = 3 mm</text>
+    </svg>
+    <p>Checked at twice the per-mount load, on the aluminum alone with no credit for the steel plate.</p>
+    <Fragment set:html={tex(String.raw`\tau=\frac{672}{35(3)}=6.4\ \mathrm{MPa}\qquad n=\frac{0.577(276)}{6.4}\approx 25`)} />
+    <Fragment set:html={tex(String.raw`M=F\,L=672(15)=10{,}080\ \mathrm{N\,mm}\qquad I=\frac{w\,t^3}{12}=78.75\ \mathrm{mm^4}`)} />
+    <Fragment set:html={tex(String.raw`\sigma=\frac{M\,c}{I}=\frac{10{,}080(1.5)}{78.75}=192\ \mathrm{MPa}\qquad n=\frac{276}{192}=1.44`)} />
+    <p>This is the tightest margin, and the steel reinforcement plate, not counted here, adds to it.</p>
+  </details>
+</section>
+
+<style>
+  .calcs { max-width: 68ch; margin-block: 3rem; }
+  h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .muted { color: var(--muted); }
+  .scroll { overflow-x: auto; margin-block: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  details { border-bottom: 1px solid var(--line); padding-block: 0.9rem; }
+  summary { cursor: pointer; font-weight: 600; }
+  svg { width: 100%; height: auto; margin-block: 1.25rem; }
+  svg text { fill: var(--text); font: 14px var(--sans); }
+  svg text.em { fill: #ff8a5c; }
+  .steel { fill: #3b4654; stroke: #8fa6c0; }
+  .alu { fill: #4a4d52; stroke: #c3c7cd; }
+  .tube, .part { fill: #22252a; stroke: #9aa0a8; }
+  .bolt { fill: #17191c; stroke: #9aa0a8; }
+  .hole { fill: var(--bg, #0d0e10); stroke: #c3c7cd; }
+  .hatch, .lead, .dim { stroke: #8a9098; fill: none; }
+  .load { stroke: #ff8a5c; stroke-width: 2.5; fill: none; }
+  .preload { stroke: #7fb2ff; stroke-width: 2.5; fill: none; }
+  .shear { stroke: #ff8a5c; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+  .calcs :global(.katex-display) { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; font-size: 0.95em; }
+</style>

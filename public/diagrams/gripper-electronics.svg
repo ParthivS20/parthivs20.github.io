@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="Inter, system-ui, sans-serif">
+<rect width="760" height="430" rx="10" fill="#141619"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a5c"/></marker></defs>
+<text x="24" y="38" font-size="12" fill="#9aa0a8" font-weight="600" text-anchor="start">CONTROL AND FEEDBACK</text>
+<rect x="24" y="56" width="128" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="88.0" y="86.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">RDK X5</text>
+<text x="88.0" y="106.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">Control</text>
+<path d="M152 90H169" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="170" y="56" width="128" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="234.0" y="86.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">Arm CAN</text>
+<text x="234.0" y="106.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">1 Mbps</text>
+<path d="M298 90H315" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="316" y="56" width="128" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="380.0" y="86.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">Feather</text>
+<text x="380.0" y="106.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">RP2040 CAN</text>
+<path d="M444 90H461" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="462" y="56" width="128" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="526.0" y="86.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">Waveshare</text>
+<text x="526.0" y="106.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">Bus adapter</text>
+<path d="M590 90H607" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="608" y="56" width="128" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="672.0" y="86.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">STS3215</text>
+<text x="672.0" y="106.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">12 V servo</text>
+<text x="24" y="152" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="start">Commands →</text>
+<text x="736" y="152" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="end">← Encoder position and status</text>
+<text x="24" y="208" font-size="12" fill="#9aa0a8" font-weight="600" text-anchor="start">POWER</text>
+<rect x="24" y="268" width="110" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="79.0" y="298.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">48 V</text>
+<text x="79.0" y="318.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">Robot bus</text>
+<path d="M134 302H179" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="180" y="268" width="150" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="255.0" y="298.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">48 → 12 V</text>
+<text x="255.0" y="318.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">DC–DC</text>
+<path d="M330 302L399 262" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<path d="M330 302L399 360" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="400" y="228" width="200" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="500.0" y="258.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">Servo adapter + servo</text>
+<text x="500.0" y="278.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">12 V</text>
+<rect x="400" y="326" width="200" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="500.0" y="356.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">12 → 3.3 V</text>
+<text x="500.0" y="376.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">DC–DC</text>
+<path d="M600 360H623" fill="none" stroke="#ff8a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="624" y="326" width="112" height="68" rx="8" fill="#1d2025" stroke="#3a3f47"/>
+<text x="680.0" y="356.0" font-size="14" fill="#e8eaed" font-weight="600" text-anchor="middle">Feather</text>
+<text x="680.0" y="376.0" font-size="12" fill="#9aa0a8" font-weight="400" text-anchor="middle">RP2040</text>
+</svg>

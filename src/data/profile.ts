@@ -10,8 +10,8 @@ export const profile = {
 };
 
 export const about = [
-  'I’m a mechanical engineering student at UT Austin, graduating in May 2027. I like building physical things, and I usually end up doing some of the electronics and code too.',
-  'Right now I lead battery and platform work for Longhorn Racing Solar and I’m working on Roboto Origin, an open-source humanoid. I’ve also interned at Tesla and Darkhive.',
+  'I’m a mechanical engineering senior at UT Austin with a passion for building robots and vehicles. I enjoy working at the intersection of hardware and software, taking ideas from CAD to something that actually moves.',
+  'Right now I’m working on Roboto Origin, an open-source humanoid, at UT’s Human Centered Robotics Lab, where we’re extending its hardware and working toward commercial deployment. I’m also working on our next-generation solar race car. I’ve interned at Tesla as a design engineer on the High Voltage Distribution team, and helped develop and test UAV systems at Darkhive.',
 ];
 
 export const skills = [
@@ -25,7 +25,7 @@ export const experience = [
     org: 'Tesla',
     role: 'Mechanical Design Engineer Intern, Drive Systems',
     dates: 'Jan 2026 – Aug 2026',
-    summary: 'Design and production tooling for drive system hardware.',
+    summary: 'Design and production tooling for the High Voltage Distribution (HVD) team.',
     points: [
       'Increased manufacturing yield by 80% for critical high-voltage safety components with an in-line production fixture, cutting rework cycle time to under 1 minute.',
       'Designed components and production tooling from concept through validation, applying GD&T and DFM with suppliers on castings, injection-molded parts, and elastomer seals.',
@@ -65,13 +65,6 @@ export const experience = [
     ],
   },
 ];
-
-export const education = {
-  school: 'The University of Texas at Austin',
-  degree: 'B.S. Mechanical Engineering Honors',
-  detail: 'GPA 3.75/4.0',
-  dates: 'May 2027',
-};
 
 // Papers and talks. Leave out any field you don't have.
 export const research: {
